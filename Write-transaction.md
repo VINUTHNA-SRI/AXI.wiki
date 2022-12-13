@@ -4,17 +4,17 @@ Here are some steps on how a write transaction can happen and what are the possi
 
 ## **Single data transfer**
 
-**Handshaking**  
+**Handshake**  
 
 * Master sends _AWADDR_(address on which write to be performed) with _AWVALID_ to be _high_  mentioning it's a valid address.
-* Slave asserts _AWREADY_ informing it is ready to accept the operation.  
+* Slave asserts _AWREADY_ informing it is ready to accept the operation. Now that the handshake is done it is ready for data transfer.
 
 **Data transfer** 
 
-* In the next clock cycle after _AWREADY_ is high or after some clock cycles slave asserts _WREADY_ .
-* Master transfers _WDATA_ with _WVALID_ high.
+* In the next clock cycle after _AWREADY_ is high or after some clock cycles slave asserts _WREADY_ indicating it is ready.
+* Master transfers data in _WDATA_ bus with _WVALID_ high.
 * Master also asserts _WLAST_ to be high as it is single data transfer.  
-* Slave responds with _BRESP_ with _BVALID_ high whenever the master asserts _BREADY_ to be high.  
+* Slave responds with _BRESP_ with _BVALID_ high whenever the master asserts _BREADY_ to be high indicating the success or failure of write transaction.  
 
 ## **Multiple data transfers with a burst**  
 
@@ -26,7 +26,7 @@ Here are some steps on how a write transaction can happen and what are the possi
 >**Note**  
 
 * _BRESP_ is sent from slave after the whole burst transaction is complete and not for each data transfer.   
-* READY signals can be sent without or with respect to the VALID signals of the source.
+* _READY_ signals can be sent without or with respect to the _VALID_ signals of the source.
 
 
 ## **Transaction Ordering Rules** 
