@@ -31,7 +31,7 @@ Here are some steps on how a write transaction can happen and what are the possi
 
 ## **Transaction Ordering Rules** 
 
-* Write data must follow same order as the addresses that are transferred with **_AWADDDR_** signal.
+* Write data must follow same order as the addresses that are transferred with **_AWADDR_** signal.
 * Transactions with different IDs can complete in any order.  
 *  A master can have multiple outstanding transactions with the same ID, but they must be 
 performed in order and complete in order.    
