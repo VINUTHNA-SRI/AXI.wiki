@@ -25,8 +25,8 @@ Here are some steps on how a write transaction can happen and what are the possi
 
 >**Note**  
 
-* **_BRESP_** is sent from slave after the whole burst transaction is complete and not for each data transfer.   
-* **_READY_** signals can be sent without or with respect to the **_VALID_** signals of the source.
+**_BRESP_** is sent from slave after the whole burst transaction is complete and not for each data transfer.   
+**_READY_** signals can be sent without or with respect to the **_VALID_** signals of the source.
 
 
 ## **Transaction Ordering Rules** 
