@@ -6,7 +6,7 @@ Here are some steps on how a write transaction can happen and what are the possi
 
 **Handshake**  
 
-* Master sends **_AWADDR_**(address on which write to be performed) with** _AWVALID_** to be _high_  mentioning it's a valid address.
+* Master sends **_AWADDR_**(address on which write to be performed) with **_AWVALID_** to be _high_  mentioning it's a valid address.
 * Slave asserts **_AWREADY_** informing it is ready to accept the operation. Now that the handshake is done it is ready for data transfer.
 
 **Data transfer** 
@@ -26,12 +26,12 @@ Here are some steps on how a write transaction can happen and what are the possi
 >**Note**  
 
 * **_BRESP_** is sent from slave after the whole burst transaction is complete and not for each data transfer.   
-* **_READY_** signals can be sent without or with respect to the _VALID_ signals of the source.
+* **_READY_** signals can be sent without or with respect to the **_VALID_** signals of the source.
 
 
 ## **Transaction Ordering Rules** 
 
-* Write data must follow same order as the addresses that are transferred with _AWADDDR_ signal.
+* Write data must follow same order as the addresses that are transferred with **_AWADDDR_** signal.
 * Transactions with different IDs can complete in any order.  
 *  A master can have multiple outstanding transactions with the same ID, but they must be 
 performed in order and complete in order.    
